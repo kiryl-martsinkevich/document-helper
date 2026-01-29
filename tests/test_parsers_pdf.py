@@ -55,5 +55,30 @@ def test_parse_detects_headings_by_font_size():
 
         # Should have detected sections from larger font text
         assert len(doc.sections) >= 1
+        assert doc.sections[0].heading == "Introduction"
+        assert doc.sections[1].heading == "Methods"
+    finally:
+        path.unlink()
+
+
+def test_parse_handles_no_headings():
+    """Parser handles PDFs without headings."""
+    with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as f:
+        path = Path(f.name)
+
+    try:
+        # Create PDF with only small text (below heading threshold)
+        doc = fitz.open()
+        page = doc.new_page()
+        page.insert_text((72, 72), "Just plain text.", fontsize=12)
+        doc.save(path)
+        doc.close()
+
+        parser = PdfParser()
+        parsed = parser.parse_file(path)
+
+        assert len(parsed.sections) == 1
+        assert parsed.sections[0].heading == ""
+        assert "Just plain text" in parsed.sections[0].content
     finally:
         path.unlink()

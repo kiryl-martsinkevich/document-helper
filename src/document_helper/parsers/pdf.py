@@ -15,7 +15,10 @@ class PdfParser:
 
     def parse_file(self, path: Path) -> ParsedDocument:
         """Parse a PDF file into a ParsedDocument."""
-        doc = fitz.open(path)
+        try:
+            doc = fitz.open(path)
+        except Exception as e:
+            raise ValueError(f"Failed to parse PDF file '{path}': {e}") from e
 
         try:
             raw_text = self._extract_raw_text(doc)
