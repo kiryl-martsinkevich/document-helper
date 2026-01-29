@@ -12,7 +12,10 @@ class DocxParser:
 
     def parse_file(self, path: Path) -> ParsedDocument:
         """Parse a .docx file into a ParsedDocument."""
-        doc = Document(path)
+        try:
+            doc = Document(path)
+        except Exception as e:
+            raise ValueError(f"Failed to parse DOCX file '{path}': {e}") from e
 
         sections = self._extract_sections(doc)
         raw_text = self._extract_raw_text(doc)

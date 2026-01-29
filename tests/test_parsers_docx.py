@@ -4,7 +4,6 @@ import tempfile
 from pathlib import Path
 
 from docx import Document
-from docx.shared import Pt
 
 from document_helper.parsers.docx import DocxParser
 
