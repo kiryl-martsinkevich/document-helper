@@ -2,5 +2,6 @@
 
 from .annotate import AnnotationRenderer
 from .pdf import PdfExporter
+from .markdown import MarkdownExporter
 
-__all__ = ["AnnotationRenderer", "PdfExporter"]
+__all__ = ["AnnotationRenderer", "PdfExporter", "MarkdownExporter"]
