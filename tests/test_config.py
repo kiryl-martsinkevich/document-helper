@@ -17,8 +17,13 @@ def test_config_loads_from_env(monkeypatch):
     assert config.openai_api_key == "sk-test"
 
 
-def test_config_defaults():
+def test_config_defaults(monkeypatch):
     """Config uses defaults when env vars missing."""
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    monkeypatch.delenv("EMBED_MODEL", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+
     config = Config.from_env()
 
     assert config.llm_model == "gpt-4o"
